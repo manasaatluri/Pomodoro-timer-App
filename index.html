@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calm Pomodoro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font-family:Manrope,sans-serif;color:#28413b;background:radial-gradient(circle at top left,rgba(255,255,255,.9),transparent 28%),linear-gradient(160deg,#f5efe6,#d7e7e0)}
+      *{box-sizing:border-box}button{font:inherit;border:0;cursor:pointer}.background-glow{position:fixed;width:26rem;height:26rem;border-radius:50%;filter:blur(18px);opacity:.55;pointer-events:none;animation:drift 13s ease-in-out infinite}.glow-left{top:-8rem;left:-6rem;background:radial-gradient(circle,rgba(246,212,198,.9),transparent 62%)}.glow-right{right:-8rem;bottom:-10rem;background:radial-gradient(circle,rgba(170,209,191,.8),transparent 62%);animation-delay:-6s}.app-shell{min-height:100vh;display:grid;place-items:center;padding:24px}.timer-card{width:min(100%,420px);padding:32px 28px;text-align:center;border-radius:32px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.62);box-shadow:0 28px 70px rgba(88,120,109,.18);backdrop-filter:blur(18px);animation:cardRise .9s ease-out both}.eyebrow{margin:0;color:#5f756f;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem}h1{margin:12px 0 8px;font-family:"DM Serif Display",serif;font-size:clamp(2.2rem,5vw,3rem);font-weight:400}.subtitle{margin:0 auto 24px;max-width:28ch;color:#5f756f;line-height:1.6}.mode-switch{display:inline-flex;gap:10px;padding:8px;border-radius:999px;background:rgba(255,255,255,.5);margin-bottom:26px}.mode-button{padding:10px 18px;border-radius:999px;background:transparent;color:#5f756f;transition:all .22s ease}.mode-button.active{background:rgba(136,181,162,.18);color:#28413b;box-shadow:inset 0 0 0 1px rgba(103,151,133,.18)}.timer-wrap{position:relative;width:250px;height:250px;margin:0 auto 20px;display:grid;place-items:center}.timer-orbit{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.22)),conic-gradient(from 180deg,rgba(103,151,133,.25),rgba(228,198,182,.75),rgba(103,151,133,.25));box-shadow:inset 0 0 28px rgba(255,255,255,.85),0 18px 45px rgba(103,151,133,.15);animation:pulse 5s ease-in-out infinite}.timer-orbit:before{content:"";position:absolute;inset:14px;border-radius:50%;background:rgba(252,250,247,.9)}.timer-display{position:relative;z-index:1;font-family:"DM Serif Display",serif;font-size:clamp(3rem,10vw,4.2rem);letter-spacing:.04em;transform:translateY(-2px)}.separator{opacity:.7}.status-row{display:flex;justify-content:space-between;gap:12px;margin:0 auto 22px;padding:0 10px;color:#5f756f;font-size:.96rem}#status-pill{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.54)}.controls{display:flex;justify-content:center;gap:12px}.primary-button,.secondary-button{min-width:128px;padding:14px 18px;border-radius:16px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}.primary-button{background:linear-gradient(135deg,#679785,#88b5a2);color:#fff;box-shadow:0 16px 28px rgba(103,151,133,.25)}.secondary-button{background:rgba(255,255,255,.55);color:#28413b}.primary-button:hover,.secondary-button:hover,.mode-button:hover{transform:translateY(-2px)}.primary-button:active,.secondary-button:active,.mode-button:active{transform:translateY(0)}.running .timer-orbit{animation-duration:2.8s}.break-mode .timer-orbit{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.92),rgba(255,255,255,.22)),conic-gradient(from 180deg,rgba(110,150,193,.26),rgba(198,214,235,.78),rgba(110,150,193,.26))}.break-mode .primary-button{background:linear-gradient(135deg,#7d9ec1,#9fc1d8);box-shadow:0 16px 28px rgba(125,158,193,.22)}@keyframes drift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(16px,22px,0) scale(1.08)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}@keyframes cardRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}@media(max-width:520px){.timer-card{padding:26px 18px;border-radius:28px}.timer-wrap{width:220px;height:220px}.status-row,.controls{flex-direction:column;align-items:center}.primary-button,.secondary-button{width:100%}}
+    </style>
+  </head>
+  <body>
+    <div class="background-glow glow-left"></div>
+    <div class="background-glow glow-right"></div>
+    <main class="app-shell">
+      <section class="timer-card">
+        <p class="eyebrow">Mindful focus</p>
+        <h1>Calm Pomodoro</h1>
+        <p class="subtitle">A soft rhythm for deep work and gentle breaks.</p>
+        <div class="mode-switch" aria-label="Timer mode">
+          <button class="mode-button active" data-mode="focus">Focus</button>
+          <button class="mode-button" data-mode="break">Break</button>
+        </div>
+        <div class="timer-wrap">
+          <div class="timer-orbit"></div>
+          <div class="timer-display" role="timer" aria-live="polite">
+            <span id="minutes">25</span>
+            <span class="separator">:</span>
+            <span id="seconds">00</span>
+          </div>
+        </div>
+        <div class="status-row">
+          <span id="session-label">Focus session</span>
+          <span id="status-pill">Ready</span>
+        </div>
+        <div class="controls">
+          <button id="start-pause" class="primary-button">Start</button>
+          <button id="reset" class="secondary-button">Reset</button>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
